@@ -120,23 +120,82 @@ function renderRows() {
     .join("");
 }
 
-registrationForm.addEventListener("submit", async event => {
+let isSubmitting = false;
+
+function showConfirmModal(payload) {
+  const course = state.courses.find(c => c.id === payload.courseId);
+  const courseTitle = course ? course.title : "未知课程";
+  
+  const modal = document.createElement("div");
+  modal.className = "confirm-modal";
+  modal.innerHTML = `
+    <div class="modal-overlay" onclick="closeModal()"></div>
+    <div class="modal-content">
+      <h3>确认报名信息</h3>
+      <div class="confirm-info">
+        <div>
+          <span class="label">课程名称</span>
+          <span class="value">${escapeHtml(courseTitle)}</span>
+        </div>
+        <div>
+          <span class="label">姓名</span>
+          <span class="value">${escapeHtml(payload.name)}</span>
+        </div>
+        <div>
+          <span class="label">部门</span>
+          <span class="value">${escapeHtml(payload.department)}</span>
+        </div>
+        <div>
+          <span class="label">联系方式</span>
+          <span class="value">${escapeHtml(payload.phone)}</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="cancel-btn" onclick="closeModal()">返回修改</button>
+        <button class="confirm-btn" onclick="confirmSubmit()">确认提交</button>
+      </div>
+    </div>
+  `;
+  
+  document.body.appendChild(modal);
+  
+  window.confirmSubmit = async () => {
+    if (isSubmitting) return;
+    isSubmitting = true;
+    
+    try {
+      const data = await requestJson("/api/registrations", {
+        method: "POST",
+        body: JSON.stringify(payload)
+      });
+      registrationForm.reset();
+      setState(data);
+      formMessage.textContent = "报名已提交，等待审批。";
+    } catch (error) {
+      formMessage.textContent = error.message;
+    } finally {
+      isSubmitting = false;
+      closeModal();
+    }
+  };
+  
+  window.closeModal = () => {
+    document.body.removeChild(modal);
+    delete window.confirmSubmit;
+    delete window.closeModal;
+  };
+}
+
+registrationForm.addEventListener("submit", event => {
   event.preventDefault();
   formMessage.textContent = "";
+  
+  if (isSubmitting) return;
+  
   const formData = new FormData(registrationForm);
   const payload = Object.fromEntries(formData.entries());
-
-  try {
-    const data = await requestJson("/api/registrations", {
-      method: "POST",
-      body: JSON.stringify(payload)
-    });
-    registrationForm.reset();
-    setState(data);
-    formMessage.textContent = "报名已提交，等待审批。";
-  } catch (error) {
-    formMessage.textContent = error.message;
-  }
+  
+  showConfirmModal(payload);
 });
 
 registrationRows.addEventListener("click", async event => {
