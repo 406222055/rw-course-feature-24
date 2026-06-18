@@ -1,0 +1,51 @@
+{
+  "courses": [
+    {
+      "id": "course-ops",
+      "title": "运营主管训练营",
+      "date": "2026-07-06",
+      "capacity": 8,
+      "description": "面向一线组长，覆盖排班、复盘、风险升级和现场沟通。"
+    },
+    {
+      "id": "course-data",
+      "title": "数据看板实战课",
+      "date": "2026-07-10",
+      "capacity": 6,
+      "description": "从指标定义到异常追踪，帮助业务团队独立读懂日报。"
+    },
+    {
+      "id": "course-service",
+      "title": "客户服务闭环课",
+      "date": "2026-07-16",
+      "capacity": 5,
+      "description": "处理投诉、补偿申请和回访记录，强调可追踪交付。"
+    }
+  ],
+  "registrations": [
+    {
+      "id": "reg-seed-1",
+      "courseId": "course-ops",
+      "name": "Lina Chen",
+      "department": "华东运营组",
+      "phone": "13800000001",
+      "reason": "下季度负责新班组，希望先补齐排班和复盘方法。",
+      "status": "approved",
+      "remark": "名额确认",
+      "createdAt": "2026-06-18T09:20:00.000Z",
+      "reviewedAt": "2026-06-18T09:42:00.000Z"
+    },
+    {
+      "id": "reg-seed-2",
+      "courseId": "course-data",
+      "name": "Ming Zhao",
+      "department": "交付管理部",
+      "phone": "13800000002",
+      "reason": "负责周报汇总，需要统一指标口径和看板维护方式。",
+      "status": "pending",
+      "remark": "",
+      "createdAt": "2026-06-18T10:05:00.000Z",
+      "reviewedAt": ""
+    }
+  ]
+}

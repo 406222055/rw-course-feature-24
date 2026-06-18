@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rw-course 培训报名审批</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">rw-course</p>
+        <h1>培训课程报名与名额审批</h1>
+      </div>
+      <div class="status-line" id="lastUpdated">加载中</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="section-title">
+          <h2>报名提交</h2>
+          <span>提交后进入待审批</span>
+        </div>
+        <form id="registrationForm" class="form-grid">
+          <label>
+            课程
+            <select name="courseId" id="courseSelect" required></select>
+          </label>
+          <label>
+            姓名
+            <input name="name" placeholder="例如 Alex Wang" required />
+          </label>
+          <label>
+            部门
+            <input name="department" placeholder="例如 华南销售组" required />
+          </label>
+          <label>
+            联系方式
+            <input name="phone" placeholder="例如 13800000088" required />
+          </label>
+          <label class="wide">
+            报名原因
+            <textarea name="reason" rows="4" placeholder="说明本次报名原因" required></textarea>
+          </label>
+          <button class="primary-btn" type="submit">提交报名</button>
+        </form>
+        <p id="formMessage" class="message"></p>
+      </section>
+
+      <section class="metrics" id="summaryCards"></section>
+
+      <section class="panel course-panel">
+        <div class="section-title">
+          <h2>课程名额</h2>
+          <span>通过后占用名额</span>
+        </div>
+        <div class="course-grid" id="courseGrid"></div>
+      </section>
+
+      <section class="panel queue-panel">
+        <div class="section-title">
+          <h2>审批队列</h2>
+          <span>支持通过、驳回和退回重审</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>申请人</th>
+                <th>课程</th>
+                <th>部门</th>
+                <th>状态</th>
+                <th>原因</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="registrationRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
